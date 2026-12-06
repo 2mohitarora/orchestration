@@ -163,7 +163,6 @@ docker exec us-west-consul-server-1 consul operator raft list-peers
 
 # Verify
 ```
-docker exec us-west-jumpbox consul members
 https://127.0.0.1:8504/
 ```
 
@@ -185,4 +184,10 @@ docker run -d --name us-west-jumpbox --hostname us-west-jumpbox \
   -v "$PWD/config/gossip.hcl:/etc/consul.d/gossip.hcl:ro" \
   -v "$PWD/certs/consul-agent-ca.pem:/consul/tls/ca.pem:ro" \
   "$CONSUL_IMAGE" agent -node=us-west-jumpbox -config-dir=/etc/consul.d
+```
+
+# Verify and check UI
+```
+docker exec us-west-jumpbox consul members
+https://127.0.0.1:8504/
 ```
