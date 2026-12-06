@@ -1,4 +1,5 @@
 datacenter = "us-west"
+primary_datacenter = "us-east"
 server     = false
 log_level  = "INFO"
 
