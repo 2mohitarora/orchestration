@@ -1,4 +1,5 @@
 datacenter       = "us-east"
+primary_datacenter = "us-east"
 server           = true
 bootstrap_expect = 3
 log_level        = "INFO"

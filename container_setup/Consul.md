@@ -109,10 +109,77 @@ docker run -d --name us-east-jumpbox --hostname us-east-jumpbox \
   "$CONSUL_IMAGE" agent -node=us-east-jumpbox -config-dir=/etc/consul.d
 ```
 
-# Verify
+# Verify and check UI
 ```
-docker exec consul-client-1 consul members
+docker exec us-east-jumpbox consul members
+https://127.0.0.1:8501/
 ```
 
 ### Start 3 servers in West
-  ```
+```
+docker run -d --name us-west-consul-server-1 --hostname us-west-consul-server-1 \
+  --network us-west-net --restart unless-stopped \
+  -p 127.0.0.1:8504:8501 \
+  -e CONSUL_HTTP_ADDR=http://127.0.0.1:8500 \
+  -v us-west-consul-server-1-data:/consul/data \
+  -v "$PWD/config/us-west-server.hcl:/etc/consul.d/server.hcl:ro" \
+  -v "$PWD/config/gossip.hcl:/etc/consul.d/gossip.hcl:ro" \
+  -v "$PWD/certs/consul-agent-ca.pem:/consul/tls/ca.pem:ro" \
+  -v "$PWD/certs/us-west-server-consul-0.pem:/consul/tls/server.pem:ro" \
+  -v "$PWD/certs/us-west-server-consul-0-key.pem:/consul/tls/server-key.pem:ro" \
+  "$CONSUL_IMAGE" agent -node=us-west-consul-server-1 -config-dir=/etc/consul.d
+```
+  
+```
+docker run -d --name us-west-consul-server-2 --hostname us-west-consul-server-2 \
+  --network us-west-net --restart unless-stopped \
+  -p 127.0.0.1:8505:8501 \
+  -e CONSUL_HTTP_ADDR=http://127.0.0.1:8500 \
+  -v us-west-consul-server-2-data:/consul/data \
+  -v "$PWD/config/us-west-server.hcl:/etc/consul.d/server.hcl:ro" \
+  -v "$PWD/config/gossip.hcl:/etc/consul.d/gossip.hcl:ro" \
+  -v "$PWD/certs/consul-agent-ca.pem:/consul/tls/ca.pem:ro" \
+  -v "$PWD/certs/us-west-server-consul-1.pem:/consul/tls/server.pem:ro" \
+  -v "$PWD/certs/us-west-server-consul-1-key.pem:/consul/tls/server-key.pem:ro" \
+  "$CONSUL_IMAGE" agent -node=us-west-consul-server-2 -config-dir=/etc/consul.d
+```
+
+```
+docker run -d --name us-west-consul-server-3 --hostname us-west-consul-server-3 \
+  --network us-west-net --restart unless-stopped \
+  -p 127.0.0.1:8506:8501 \
+  -e CONSUL_HTTP_ADDR=http://127.0.0.1:8500 \
+  -v us-west-consul-server-3-data:/consul/data \
+  -v "$PWD/config/us-west-server.hcl:/etc/consul.d/server.hcl:ro" \
+  -v "$PWD/config/gossip.hcl:/etc/consul.d/gossip.hcl:ro" \
+  -v "$PWD/certs/consul-agent-ca.pem:/consul/tls/ca.pem:ro" \
+  -v "$PWD/certs/us-west-server-consul-2.pem:/consul/tls/server.pem:ro" \
+  -v "$PWD/certs/us-west-server-consul-2-key.pem:/consul/tls/server-key.pem:ro" \
+  "$CONSUL_IMAGE" agent -node=us-west-consul-server-3 -config-dir=/etc/consul.d
+```
+
+# Wait for a leader
+```
+until docker exec us-west-consul-server-1 consul operator raft list-peers 2>/dev/null | grep -q leader; do
+  echo "waiting for leader..."; sleep 2
+done
+docker exec us-west-consul-server-1 consul operator raft list-peers
+```
+
+# Start a client agent which will also act as a jumpbox later
+```
+docker run -d --name us-west-jumpbox --hostname us-west-jumpbox \
+  --network us-west-net --restart unless-stopped \
+  -e CONSUL_HTTP_ADDR=http://127.0.0.1:8500 \
+  -v us-west-jumpbox-data:/consul/data \
+  -v "$PWD/config/us-west-client.hcl:/etc/consul.d/client.hcl:ro" \
+  -v "$PWD/config/gossip.hcl:/etc/consul.d/gossip.hcl:ro" \
+  -v "$PWD/certs/consul-agent-ca.pem:/consul/tls/ca.pem:ro" \
+  "$CONSUL_IMAGE" agent -node=us-west-jumpbox -config-dir=/etc/consul.d
+```
+
+# Verify
+```
+docker exec us-west-jumpbox consul members
+https://127.0.0.1:8504/
+```
