@@ -34,7 +34,11 @@ docker run --rm -v "$PWD/certs:/certs" -w /certs "$CONSUL_IMAGE" \
 ```
   docker run --rm -v "$PWD/certs:/certs" -w /certs "$CONSUL_IMAGE" \
     tls cert create -server -dc="us-east" -domain=consul \
-    -additional-dnsname="*.us-west.consul" -additional-dnsname="*.us-east.consul" -additional-dnsname="*.server.us-east.consul" -additional-dnsname="*.server.us-west.consul"
+    -additional-dnsname="*.us-east.consul" -additional-dnsname="*.us-west.consul" -additional-dnsname="*.server.us-east.consul" -additional-dnsname="*.server.us-west.consul"
+  
+  docker run --rm -v "$PWD/certs:/certs" -w /certs "$CONSUL_IMAGE" \
+    tls cert create -server -dc="us-west" -domain=consul \
+    -additional-dnsname="*.us-east.consul" -additional-dnsname="*.us-west.consul" -additional-dnsname="*.server.us-east.consul" -additional-dnsname="*.server.us-west.consul"  
 ```    
 
 ### Start 3 servers in East
