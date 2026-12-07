@@ -73,3 +73,9 @@ for n in "${NODES[@]}"; do
   orb -m "$n" -u root bash -s < nomad-west.sh
 done
 ```
+
+### Test Scheduling
+
+```
+
+```
