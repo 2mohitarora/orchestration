@@ -153,7 +153,7 @@ docker run -d --name us-west-consul-server-3 --hostname us-west-consul-server-3 
   "$CONSUL_IMAGE" agent -node=us-west-consul-server-3 -config-dir=/etc/consul.d
 ```
 
-# Wait for a leader
+### Wait for a leader
 ```
 until docker exec us-west-consul-server-1 consul operator raft list-peers 2>/dev/null | grep -q leader; do
   echo "waiting for leader..."; sleep 2
@@ -161,12 +161,12 @@ done
 docker exec us-west-consul-server-1 consul operator raft list-peers
 ```
 
-# Verify
+### Verify
 ```
 https://127.0.0.1:8504/
 ```
 
-# Join clusters
+### Join clusters
 ```
 docker exec us-east-consul-server-1 consul members -wan
 docker exec us-west-consul-server-1 consul members -wan
@@ -174,7 +174,7 @@ docker exec us-west-consul-server-1 consul join -wan us-east-consul-server-1.orb
 ```
 
 
-# Start a client agent which will also act as a jumpbox later (This will not work until clusters are joined)
+### Start a client agent which will also act as a jumpbox later (This will not work until clusters are joined)
 ```
 docker run -d --name us-west-jumpbox --hostname us-west-jumpbox \
   --network us-west-net --restart unless-stopped \
@@ -186,7 +186,7 @@ docker run -d --name us-west-jumpbox --hostname us-west-jumpbox \
   "$CONSUL_IMAGE" agent -node=us-west-jumpbox -config-dir=/etc/consul.d
 ```
 
-# Verify and check UI
+### Verify and check UI
 ```
 docker exec us-west-jumpbox consul members
 https://127.0.0.1:8504/

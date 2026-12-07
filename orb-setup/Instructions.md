@@ -34,4 +34,7 @@ orb delete -f us-east-client-3
 orb delete -f us-west-client-1
 orb delete -f us-west-client-2
 orb delete -f us-west-client-3
+
+docker rm -f -v $(docker ps -aq) 
+docker volume prune -a -f  
 ```
