@@ -92,7 +92,7 @@ done
 docker exec us-east-consul-server-1 consul operator raft list-peers
 ```
 
-# Start a client agent which will also act as a jumpbox later
+# Start a test client agent
 ```
 docker run -d --name us-east-jumpbox --hostname us-east-jumpbox \
   --network us-east-net --restart unless-stopped \
@@ -174,7 +174,7 @@ docker exec us-west-consul-server-1 consul join -wan us-east-consul-server-1.orb
 ```
 
 
-### Start a client agent which will also act as a jumpbox later (This will not work until clusters are joined)
+### Start a test client agent (This will not work until clusters are joined)
 ```
 docker run -d --name us-west-jumpbox --hostname us-west-jumpbox \
   --network us-west-net --restart unless-stopped \
