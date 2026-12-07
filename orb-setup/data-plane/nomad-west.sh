@@ -37,7 +37,8 @@ fi
 
 log "Installing Nomad${NOMAD_VERSION:+ $NOMAD_VERSION}"
 sudo apt-get install -y -qq "nomad${NOMAD_VERSION:+=$NOMAD_VERSION}" >/dev/null
-sudo nomad version | head -1
+NOMADL_VERSION_OUT=$(nomad version)
+printf '%s\n' "${NOMADL_VERSION_OUT%%$'\n'*}"
 
 # ---------------------------------------------------------------- configure
 log "Writing configuration to $CONF_DIR"
@@ -114,7 +115,7 @@ log "Waiting for the client to register with a server (up to 90 s)"
 for _ in $(seq 1 45); do
   if sudo nomad node status -self 2>/dev/null | grep -qE '^Status[[:space:]]*=[[:space:]]*ready'; then
     sudo nomad node status -self | head -12
-    printf '\nDone: %s is a Nomad client and ready for work.\n' "$NODE_NAME"
+    printf '\nDone: Nomad client is ready.\n'
     exit 0
   fi
   sleep 2

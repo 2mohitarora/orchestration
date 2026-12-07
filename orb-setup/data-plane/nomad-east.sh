@@ -37,7 +37,8 @@ fi
 
 log "Installing Nomad${NOMAD_VERSION:+ $NOMAD_VERSION}"
 sudo apt-get install -y -qq "nomad${NOMAD_VERSION:+=$NOMAD_VERSION}" >/dev/null
-sudo nomad version | head -1
+NOMADL_VERSION_OUT=$(nomad version)
+printf '%s\n' "${NOMADL_VERSION_OUT%%$'\n'*}"
 
 # ---------------------------------------------------------------- configure
 log "Writing configuration to $CONF_DIR"
