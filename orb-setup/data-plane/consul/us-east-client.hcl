@@ -7,7 +7,7 @@ bind_addr      = "0.0.0.0"
 advertise_addr = "{{ GetInterfaceIP \"eth0\" }}"
 client_addr    = "0.0.0.0"
 
-retry_join = ["us-east-consul-server-1", "us-east-consul-server-2", "us-east-consul-server-3"]
+retry_join = ["us-east-consul-server-1.orb.local", "us-east-consul-server-2.orb.local", "us-east-consul-server-3.orb.local"]
 
 addresses {
   http = "127.0.0.1"
