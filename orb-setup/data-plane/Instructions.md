@@ -77,5 +77,6 @@ done
 ### Test Scheduling
 
 ```
-
+nomad job run -address=http://127.0.0.1:4646 -region=us-east sample.nomad.hcl
+nomad job run -address=http://127.0.0.1:4650 -region=us-west sample.nomad.hcl
 ```
