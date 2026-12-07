@@ -1,32 +1,20 @@
-### Create Virtual Machines to host applications
+### Install tools
 
 ```
-NODES=("us-east-client-1" "us-east-client-2" "us-east-client-3" "us-west-client-1" "us-west-client-2" "us-west-client-3")
-
-for n in "${NODES[@]}"; do
-  echo "=== $n ==="
-  orb create --cpus 1 --memory 1G debian "$n"
-done
+brew install docker
 ```
 
-### Basic Updates on Machines and install docker
+### Install Orbstack
 
 ```
-NODES=("us-east-client-1" "us-east-client-2" "us-east-client-3" "us-west-client-1" "us-west-client-2" "us-west-client-3")
+brew install --cask orbstack
 
-for n in "${NODES[@]}"; do
-  echo "=== $n ==="
-  orb -m "$n" -u root bash -s < docker.sh
-done
-```
+# Change docker settings in Orbstack
+{
+  "features": {
+    "containerd-snapshotter": true
+  }
+}
 
-### Test
-
-```
-NODES=("us-east-client-1" "us-east-client-2" "us-east-client-3" "us-west-client-1" "us-west-client-2" "us-west-client-3")
-
-for n in "${NODES[@]}"; do
-  echo "=== $n ==="
-  orb -m "$n" -u root bash -c 'sudo docker run hello-world' 
-done
+# Start Orbstack
 ```
