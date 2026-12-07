@@ -10,7 +10,7 @@ advertise_addr = "{{ GetInterfaceIP \"eth0\" }}"
 client_addr    = "0.0.0.0"
 
 # Container names resolve through Docker's DNS on consul-net.
-retry_join = ["us-west-consul-server-1", "us-west-consul-server-2", "us-west-consul-server-3"]
+retry_join = ["us-west-server-1.orb.local", "us-west-server-2.orb.local", "us-west-server-3.orb.local"]
 
 ui_config {
   enabled = true

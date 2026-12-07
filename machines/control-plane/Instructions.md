@@ -31,6 +31,6 @@ for n in "${NODES[@]}"; do
 done
 ```
 
-### Install Consul
+### Install Consul and set it up
 
-### Install Nomad
+### Install Nomad and set it up
