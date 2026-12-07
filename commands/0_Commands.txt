@@ -22,7 +22,7 @@ nomad job run -address=http://127.0.0.1:4646 -region=us-east java-web.hcl
 nomad job run -address=http://127.0.0.1:4646 -region=us-west java-web.hcl
 
 nomad job run -address=http://127.0.0.1:4646 -region=us-east nginx.hcl
-nomad job run --address=http://127.0.0.1:4646 -region=us-west nginx.hcl
+nomad job run -address=http://127.0.0.1:4646 -region=us-west nginx.hcl
 
 dig @127.0.0.1 -p 8600 nginx.service.consul
 
