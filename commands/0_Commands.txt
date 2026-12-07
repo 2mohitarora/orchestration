@@ -4,7 +4,6 @@ nomad job run -address=http://127.0.0.1:4646 -region=us-east redis.hcl
 dig @127.0.0.1 -p 8600 redis-svc.service.consul
 dig @127.0.0.1 -p 8600 redis-svc.service.east.consul
 
-
 nomad job run -address=http://127.0.0.1:4646 -region=us-west redis.hcl
 
 //Run this from both regions

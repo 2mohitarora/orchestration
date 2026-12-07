@@ -115,7 +115,7 @@ log "Waiting for the client to register with a server (up to 90 s)"
 for _ in $(seq 1 45); do
   if sudo nomad node status -self 2>/dev/null | grep -qE '^Status[[:space:]]*=[[:space:]]*ready'; then
     sudo nomad node status -self | head -12
-    printf '\nDone: %s is a Nomad client and ready for work.\n' "$NODE_NAME"
+    printf '\nDone: Nomad client is ready.\n'
     exit 0
   fi
   sleep 2
