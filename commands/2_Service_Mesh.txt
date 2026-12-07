@@ -10,20 +10,20 @@ consul intention create -deny '*' '*'
 =========================================================================
 # Resubmit v2 jobs
 
-nomad job run -address=http://192.168.139.212:4646 -region=east redis.hcl
-nomad job run -address=http://192.168.139.212:4646 -region=east web.hcl
-nomad job run -address=http://192.168.139.212:4646 -region=east java-web.hcl
+nomad job run -address=http://127.0.0.1:4646 -region=us-east redis.hcl
+nomad job run -address=http://127.0.0.1:4646 -region=us-east web.hcl
+nomad job run -address=http://127.0.0.1:4646 -region=us-east java-web.hcl
 
-nomad job run -address=http://192.168.139.212:4646 -region=west redis.hcl
-nomad job run -address=http://192.168.139.212:4646 -region=west web.hcl
-nomad job run -address=http://192.168.139.212:4646 -region=west java-web.hcl
+nomad job run -address=http://127.0.0.1:4646 -region=us-west redis.hcl
+nomad job run -address=http://127.0.0.1:4646 -region=us-west web.hcl
+nomad job run -address=http://127.0.0.1:4646 -region=us-west java-web.hcl
 
 
 # Check Mesh UI (redis-svc, nginx, web-svc, java-web-svc)
 # Take a moment to see cross service mesh working at every layer
 
 Run command - consul config list -kind service-intentions
-Check Service Intentions UI as well 
+Check Service Intentions UI as well
 # THIS IS ZERO TRUST FOUNDATION
 
 # Talk about Router -> Splitter -> Resolver
@@ -46,5 +46,5 @@ Using UI enter a key value for config/java-web-svc/key
     }
 {{ end }}
 ==========================================================================
-Move to Failover 
+Move to Failover
 ==========================================================================
