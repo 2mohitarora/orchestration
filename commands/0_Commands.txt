@@ -14,15 +14,15 @@ dig @127.0.0.1 -p 8600 redis-svc.service.us-west.consul
 nomad job run -address=http://127.0.0.1:4646 -region=us-east web.hcl
 
 dig @127.0.0.1 -p 8600 web-svc.service.consul
-dig @127.0.0.1 -p 8600 web-svc.service.east.consul
+dig @127.0.0.1 -p 8600 web-svc.service.us-east.consul
 
-nomad job run -address=http://127.0.0.1:46466 -region=west web.hcl
+nomad job run -address=http://127.0.0.1:4646 -region=us-west web.hcl
 
-nomad job run -address=http://127.0.0.1:4646 -region=east java-web.hcl
-nomad job run -address=http://127.0.0.1:4646 -region=west java-web.hcl
+nomad job run -address=http://127.0.0.1:4646 -region=us-east java-web.hcl
+nomad job run -address=http://127.0.0.1:4646 -region=us-west java-web.hcl
 
-nomad job run -address=http://127.0.0.1:4646 -region=east nginx.hcl
-nomad job run --address=http://127.0.0.1:4646 -region=west nginx.hcl
+nomad job run -address=http://127.0.0.1:4646 -region=us-east nginx.hcl
+nomad job run --address=http://127.0.0.1:4646 -region=us-west nginx.hcl
 
 dig @127.0.0.1 -p 8600 nginx.service.consul
 
