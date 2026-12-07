@@ -92,7 +92,7 @@ export CONSUL_HTTP_ADDR=http://127.0.0.1:8500
 for _ in $(seq 1 30); do
   if sudo consul members 2>/dev/null | sudo grep -qE "^$NODE_NAME[[:space:]].*alive"; then
     sudo consul members
-    printf '\nDone: %s joined datacenter %s as a client.\n' "$NODE_NAME"
+    printf '\nDone: %s joined as a client.\n' "$NODE_NAME"
     exit 0
   fi
   sleep 2
