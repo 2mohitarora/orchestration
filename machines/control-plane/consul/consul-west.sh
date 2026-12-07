@@ -5,7 +5,11 @@ sudo docker run --rm hashicorp/consul:latest version
 
 sudo docker run -d \
   --restart unless-stopped \
-  -e CONSUL_HTTP_ADDR=http://127.0.0.1:8500 \
+  -p 8300:8300 \
+  -p 8301:8301/tcp -p 8301:8301/udp \
+  -p 8302:8302/tcp -p 8302:8302/udp \
+  -p 8500:8500 \
+  -p 8600:8600/tcp -p 8600:8600/udp \
   -v "$PWD/config/us-west-server.hcl:/etc/consul.d/server.hcl:ro" \
   -v "$PWD/config/gossip.hcl:/etc/consul.d/gossip.hcl:ro" \
   -v "$PWD/certs/consul-agent-ca.pem:/consul/tls/ca.pem:ro" \

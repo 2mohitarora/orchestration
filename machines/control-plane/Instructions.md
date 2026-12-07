@@ -38,3 +38,11 @@ Navigate to consul directory
 ### Install Nomad and set it up
 
 Navigate to Nomad directory
+
+### Destroy conrtol-plane
+orb delete -f us-east-server-1
+orb delete -f us-east-server-2
+orb delete -f us-east-server-3
+orb delete -f us-west-server-1
+orb delete -f us-west-server-2
+orb delete -f us-west-server-3
