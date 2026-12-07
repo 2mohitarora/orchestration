@@ -85,3 +85,6 @@ https://127.0.0.1:4650/
 ```
 docker exec us-west-nomad-server-1 nomad server join us-east-nomad-server-1.orb.local
 ```
+
+### Run a sample job
+docker run --rm --network us-east-net "$NOMAD_IMAGE" job run -address=http://us-east-nomad-server-1:4646 -region=east redis.hcl
