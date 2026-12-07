@@ -42,7 +42,7 @@ docker run -d --name us-east-nomad-server-3 --hostname us-east-nomad-server-3 \
 ### Verify and check UI
 ```
 docker exec us-east-nomad-server-1 nomad server members
-https://127.0.0.1:4646/
+http://127.0.0.1:4646/
 ```
 
 ### Start 3 servers in West
@@ -78,7 +78,7 @@ docker run -d --name us-west-nomad-server-3 --hostname us-west-nomad-server-3 \
 ### Verify and check UI
 ```
 docker exec us-west-nomad-server-1 nomad server members
-https://127.0.0.1:4650/
+http://127.0.0.1:4650/
 ```
 
 ### Federate the regions
