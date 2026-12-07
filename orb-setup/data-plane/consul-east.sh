@@ -30,9 +30,11 @@ if ! sudo apt-get update -qq; then
   die "HashiCorp has no repo for '$CODENAME' yet. Re-run with --codename bookworm"
 fi
 
-log "Installing Consul${CONSUL_VERSION:+ $CONSUL_VERSION}"
+log "Installing Consul"
 sudo apt-get install -y -qq "consul${CONSUL_VERSION:+=$CONSUL_VERSION}" >/dev/null
-sudo consul version | head -1
+
+CONSUL_VERSION_OUT=$(consul version)
+printf '%s\n' "${CONSUL_VERSION_OUT%%$'\n'*}"
 
 # ---------------------------------------------------------------- configure
 log "Writing configuration to $CONF_DIR"
