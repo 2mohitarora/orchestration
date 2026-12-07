@@ -25,3 +25,13 @@ brew install --cask orbstack
 brew tap hashicorp/tap
 brew install hashicorp/tap/nomad
 ```
+
+### Tear Down
+```
+orb delete -f us-east-client-1
+orb delete -f us-east-client-2
+orb delete -f us-east-client-3
+orb delete -f us-west-client-1
+orb delete -f us-west-client-2
+orb delete -f us-west-client-3
+```
