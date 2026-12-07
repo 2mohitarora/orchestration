@@ -52,3 +52,24 @@ for n in "${NODES[@]}"; do
   orb -m "$n" -u root bash -s < consul-west.sh
 done
 ```
+### Install Nomad Agent on East nodes
+
+```
+NODES=("us-east-client-1" "us-east-client-2" "us-east-client-3")
+
+for n in "${NODES[@]}"; do
+  echo "=== $n ==="
+  orb -m "$n" -u root bash -s < nomad-east.sh 
+done
+```
+
+### Install Nomad Agent on West nodes
+
+```
+NODES=("us-west-client-1" "us-west-client-2" "us-west-client-3")
+
+for n in "${NODES[@]}"; do
+  echo "=== $n ==="
+  orb -m "$n" -u root bash -s < nomad-west.sh
+done
+```
