@@ -2,6 +2,9 @@
 set -euo pipefail
 export DEBIAN_FRONTEND=noninteractive
 
+# Move to https
+sudo sed -i 's|http://|https://|g' /etc/apt/sources.list /etc/apt/sources.list.d/debian.sources 2>/dev/null || true
+
 # Add Docker's official GPG key:
 sudo apt-get update
 sudo apt-get install -y ca-certificates curl iproute2 dnsutils

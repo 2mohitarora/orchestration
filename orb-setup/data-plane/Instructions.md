@@ -9,7 +9,7 @@ for n in "${NODES[@]}"; do
 done
 ```
 
-### Basic Updates on Machines and install docker
+### Basic updates on machines and install docker
 
 ```
 NODES=("us-east-client-1" "us-east-client-2" "us-east-client-3" "us-west-client-1" "us-west-client-2" "us-west-client-3")
@@ -20,7 +20,7 @@ for n in "${NODES[@]}"; do
 done
 ```
 
-### Test
+### Test docker installation
 
 ```
 NODES=("us-east-client-1" "us-east-client-2" "us-east-client-3" "us-west-client-1" "us-west-client-2" "us-west-client-3")
@@ -28,5 +28,27 @@ NODES=("us-east-client-1" "us-east-client-2" "us-east-client-3" "us-west-client-
 for n in "${NODES[@]}"; do
   echo "=== $n ==="
   orb -m "$n" -u root bash -c 'sudo docker run hello-world' 
+done
+```
+
+### Install Consul Client Agent on East nodes
+
+```
+NODES=("us-east-client-1" "us-east-client-2" "us-east-client-3")
+
+for n in "${NODES[@]}"; do
+  echo "=== $n ==="
+  orb -m "$n" -u root bash -s < consul-east.sh 
+done
+```
+
+### Install Consul Client Agent on West nodes
+
+```
+NODES=("us-west-client-1" "us-west-client-2" "us-west-client-3")
+
+for n in "${NODES[@]}"; do
+  echo "=== $n ==="
+  orb -m "$n" -u root bash -s < consul-west.sh
 done
 ```
