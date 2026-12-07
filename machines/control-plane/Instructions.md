@@ -30,3 +30,7 @@ for n in "${NODES[@]}"; do
   orb -m "$n" -u root bash -c 'sudo docker run hello-world' 
 done
 ```
+
+### Install Consul
+
+### Install Nomad
