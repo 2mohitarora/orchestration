@@ -33,4 +33,8 @@ done
 
 ### Install Consul and set it up
 
+Navigate to consul directory
+
 ### Install Nomad and set it up
+
+Navigate to Nomad directory
