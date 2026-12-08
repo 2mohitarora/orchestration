@@ -80,8 +80,3 @@ docker run -d --name us-west-nomad-server-3 --hostname us-west-nomad-server-3 \
 docker exec us-west-nomad-server-1 nomad server members
 http://127.0.0.1:4650/
 ```
-
-### Federate the regions
-```
-docker exec us-west-nomad-server-1 nomad server join us-east-nomad-server-1.orb.local
-```

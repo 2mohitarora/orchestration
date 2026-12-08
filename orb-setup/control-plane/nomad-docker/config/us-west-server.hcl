@@ -5,11 +5,6 @@ log_level  = "INFO"
 
 # The node's address on consul-net (the holder container's eth0).
 bind_addr = "0.0.0.0"
-advertise {
-  http = "{{ GetInterfaceIP \"eth0\" }}"
-  rpc  = "{{ GetInterfaceIP \"eth0\" }}"
-  serf = "{{ GetInterfaceIP \"eth0\" }}"
-}
 
 server {
   enabled          = true
