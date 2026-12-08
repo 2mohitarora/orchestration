@@ -1,13 +1,12 @@
 job "mesh-gateway" {
-  
+
   type = "system"
-  node_pool = "gateway"  
-  
+
   group "mesh-gateway" {
     network {
-      mode = "bridge"
+      mode = "host"
       port "mesh_wan" {
-        static = 8081  
+        static = 8081
       }
     }
 
@@ -22,11 +21,11 @@ job "mesh-gateway" {
         gateway {
           proxy {
             connect_timeout = "500ms"
-	        }  
+	        }
           mesh {
           }
         }
       }
     }
   }
-}  
+}

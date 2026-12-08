@@ -49,6 +49,11 @@ server     = false
 log_level  = "INFO"
 data_dir = "$DATA_DIR"
 
+ports {
+  grpc = 8502
+  grpc_tls = 8503
+}
+
 bind_addr      = "0.0.0.0"
 advertise_addr = "{{ GetInterfaceIP \"eth0\" }}"
 client_addr    = "0.0.0.0"
