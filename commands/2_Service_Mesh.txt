@@ -1,15 +1,17 @@
 =========================================================================
-# Delete all v1 jobs EXCEPT meshgateway one
+# Delete all v1 jobs
 # Discuss Updated jobs in v2 folder
-=======Write proxy defaults, service defaults and service intentions=====
-# SSH into any client machine
+=======SSH into any client machine Write proxy defaults, service defaults and service intentions=====
 consul config write proxy-defaults.hcl
 consul config write redis-svc-defaults.hcl
 consul config write deny-all.hcl
             OR
 consul intention create -deny '*' '*'
+===========Create Mesh Gateway==========================================
+nomad job run -address=http://127.0.0.1:4646 -region=us-east meshgateway.hcl
+nomad job run -address=http://127.0.0.1:4646 -region=us-west meshgateway.hcl
 =========================================================================
-# Resubmit v2 jobs
+# v2 jobs
 
 nomad job run -address=http://127.0.0.1:4646 -region=us-east redis.hcl
 nomad job run -address=http://127.0.0.1:4646 -region=us-east web.hcl

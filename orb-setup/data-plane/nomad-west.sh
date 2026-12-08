@@ -102,7 +102,42 @@ sudo chown -R root:root "$CONF_DIR" "$DATA_DIR"
 
 log "Validating configuration"
 sudo nomad config validate "$CONF_DIR"
+# ---------------------------------------------------------------- bridge
+log "Starting to setup bridge mode"
 
+CNI_VERSION="v1.10.0"
+CNI_PATH="/opt/cni/bin"
+TMPDIR_WORK="$(mktemp -d)"
+ARCH="arm64"
+
+base="https://github.com/containernetworking/plugins/releases/download/${CNI_VERSION}"
+tgz="cni-plugins-linux-${ARCH}-${CNI_VERSION}.tgz"
+
+sudo curl -fsSL --retry 3 -o "${TMPDIR_WORK}/${tgz}"        "${base}/${tgz}"        || die "Download failed: ${base}/${tgz}"
+sudo curl -fsSL --retry 3 -o "${TMPDIR_WORK}/${tgz}.sha256" "${base}/${tgz}.sha256" || die "Checksum download failed"
+
+( cd "$TMPDIR_WORK" && sha256sum -c --status "${tgz}.sha256" ) \
+|| die "SHA-256 mismatch for ${tgz} — refusing to install."
+log "Checksum verified"
+
+sudo mkdir -p "$CNI_PATH"
+sudo tar -C "$CNI_PATH" -xzf "${TMPDIR_WORK}/${tgz}" --no-same-owner
+sudo chown -R root:root "$CNI_PATH"
+sudo chmod 0755 "$CNI_PATH"
+
+echo 1 | sudo tee /proc/sys/net/bridge/bridge-nf-call-arptables && \
+  echo 1 | sudo tee /proc/sys/net/bridge/bridge-nf-call-ip6tables && \
+  echo 1 | sudo tee /proc/sys/net/bridge/bridge-nf-call-iptables
+
+# Write the sysctl file (overwrites it, so re-running is safe)
+sudo tee /etc/sysctl.d/bridge.conf >/dev/null <<'EOF'
+net.bridge.bridge-nf-call-arptables = 1
+net.bridge.bridge-nf-call-ip6tables = 1
+net.bridge.bridge-nf-call-iptables = 1
+EOF
+
+# Apply now, without a reboot
+sudo sysctl -p /etc/sysctl.d/bridge.conf
 # ---------------------------------------------------------------- start
 log "Starting the nomad service"
 sudo systemctl daemon-reload

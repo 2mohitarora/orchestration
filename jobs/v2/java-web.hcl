@@ -57,14 +57,14 @@ EOH
         destination = "local/env.txt"
         env = true
       }
-        
+
       driver = "java"
       artifact {
         source      = "https://github.com/2mohitarora/test/raw/refs/heads/main/urlshortener-0.0.1-SNAPSHOT.jar"
         mode = "file"
         destination = "local/urlshortener-0.0.1-SNAPSHOT.jar"
       }
-      
+
       config {
         jar_path    = "local/urlshortener-0.0.1-SNAPSHOT.jar"
         jvm_options = ["-Xmx128m", "-Xms64m"]
