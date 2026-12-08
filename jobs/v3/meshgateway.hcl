@@ -4,7 +4,7 @@ job "mesh-gateway" {
 
   group "mesh-gateway" {
     network {
-      mode = "host"
+      mode = "bridge"
       port "mesh_wan" {
         static = 8081
       }
