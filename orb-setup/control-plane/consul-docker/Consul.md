@@ -45,8 +45,6 @@ docker run --rm -v "$PWD/certs:/certs" -w /certs "$CONSUL_IMAGE" \
 ```
 docker run -d --name us-east-consul-server-1 --hostname us-east-consul-server-1 \
   --network us-east-net --restart unless-stopped \
-  -p 127.0.0.1:8501:8501 \
-  -e CONSUL_HTTP_ADDR=http://127.0.0.1:8500 \
   -v us-east-consul-server-1-data:/consul/data \
   -v "$PWD/config/us-east-server.hcl:/etc/consul.d/server.hcl:ro" \
   -v "$PWD/config/gossip.hcl:/etc/consul.d/gossip.hcl:ro" \
@@ -59,8 +57,6 @@ docker run -d --name us-east-consul-server-1 --hostname us-east-consul-server-1 
 ```
 docker run -d --name us-east-consul-server-2 --hostname us-east-consul-server-2 \
   --network us-east-net --restart unless-stopped \
-  -p 127.0.0.1:8502:8501 \
-  -e CONSUL_HTTP_ADDR=http://127.0.0.1:8500 \
   -v us-east-consul-server-2-data:/consul/data \
   -v "$PWD/config/us-east-server.hcl:/etc/consul.d/server.hcl:ro" \
   -v "$PWD/config/gossip.hcl:/etc/consul.d/gossip.hcl:ro" \
@@ -73,8 +69,6 @@ docker run -d --name us-east-consul-server-2 --hostname us-east-consul-server-2 
 ```
 docker run -d --name us-east-consul-server-3 --hostname us-east-consul-server-3 \
   --network us-east-net --restart unless-stopped \
-  -p 127.0.0.1:8503:8501 \
-  -e CONSUL_HTTP_ADDR=http://127.0.0.1:8500 \
   -v us-east-consul-server-3-data:/consul/data \
   -v "$PWD/config/us-east-server.hcl:/etc/consul.d/server.hcl:ro" \
   -v "$PWD/config/gossip.hcl:/etc/consul.d/gossip.hcl:ro" \
@@ -96,7 +90,6 @@ docker exec us-east-consul-server-1 consul operator raft list-peers
 ```
 docker run -d --name us-east-jumpbox --hostname us-east-jumpbox \
   --network us-east-net --restart unless-stopped \
-  -e CONSUL_HTTP_ADDR=http://127.0.0.1:8500 \
   -v us-east-jumpbox-data:/consul/data \
   -v "$PWD/config/us-east-client.hcl:/etc/consul.d/client.hcl:ro" \
   -v "$PWD/config/gossip.hcl:/etc/consul.d/gossip.hcl:ro" \
@@ -107,15 +100,13 @@ docker run -d --name us-east-jumpbox --hostname us-east-jumpbox \
 # Verify and check UI
 ```
 docker exec us-east-jumpbox consul members
-https://127.0.0.1:8501/
+http://us-east-consul-server-1.orb.local:8500/
 ```
 
 ### Start 3 servers in West
 ```
 docker run -d --name us-west-consul-server-1 --hostname us-west-consul-server-1 \
   --network us-west-net --restart unless-stopped \
-  -p 127.0.0.1:8504:8501 \
-  -e CONSUL_HTTP_ADDR=http://127.0.0.1:8500 \
   -v us-west-consul-server-1-data:/consul/data \
   -v "$PWD/config/us-west-server.hcl:/etc/consul.d/server.hcl:ro" \
   -v "$PWD/config/gossip.hcl:/etc/consul.d/gossip.hcl:ro" \
@@ -128,8 +119,6 @@ docker run -d --name us-west-consul-server-1 --hostname us-west-consul-server-1 
 ```
 docker run -d --name us-west-consul-server-2 --hostname us-west-consul-server-2 \
   --network us-west-net --restart unless-stopped \
-  -p 127.0.0.1:8505:8501 \
-  -e CONSUL_HTTP_ADDR=http://127.0.0.1:8500 \
   -v us-west-consul-server-2-data:/consul/data \
   -v "$PWD/config/us-west-server.hcl:/etc/consul.d/server.hcl:ro" \
   -v "$PWD/config/gossip.hcl:/etc/consul.d/gossip.hcl:ro" \
@@ -142,8 +131,6 @@ docker run -d --name us-west-consul-server-2 --hostname us-west-consul-server-2 
 ```
 docker run -d --name us-west-consul-server-3 --hostname us-west-consul-server-3 \
   --network us-west-net --restart unless-stopped \
-  -p 127.0.0.1:8506:8501 \
-  -e CONSUL_HTTP_ADDR=http://127.0.0.1:8500 \
   -v us-west-consul-server-3-data:/consul/data \
   -v "$PWD/config/us-west-server.hcl:/etc/consul.d/server.hcl:ro" \
   -v "$PWD/config/gossip.hcl:/etc/consul.d/gossip.hcl:ro" \
@@ -163,7 +150,7 @@ docker exec us-west-consul-server-1 consul operator raft list-peers
 
 ### Verify
 ```
-https://127.0.0.1:8504/
+http://us-west-consul-server-1.orb.local:8500
 ```
 
 ### Join clusters
@@ -178,7 +165,6 @@ docker exec us-west-consul-server-1 consul join -wan us-east-consul-server-1.orb
 ```
 docker run -d --name us-west-jumpbox --hostname us-west-jumpbox \
   --network us-west-net --restart unless-stopped \
-  -e CONSUL_HTTP_ADDR=http://127.0.0.1:8500 \
   -v us-west-jumpbox-data:/consul/data \
   -v "$PWD/config/us-west-client.hcl:/etc/consul.d/client.hcl:ro" \
   -v "$PWD/config/gossip.hcl:/etc/consul.d/gossip.hcl:ro" \
@@ -189,5 +175,5 @@ docker run -d --name us-west-jumpbox --hostname us-west-jumpbox \
 ### Verify and check UI
 ```
 docker exec us-west-jumpbox consul members
-https://127.0.0.1:8504/
+http://us-west-consul-server-1.orb.local:8500
 ```

@@ -16,11 +16,6 @@ ui_config {
   enabled = true
 }
 
-# Plaintext HTTP only on loopback inside the container (docker exec, healthchecks).
-addresses {
-  http = "127.0.0.1"
-}
-
 ports {
   http  = 8500
   https = 8501
