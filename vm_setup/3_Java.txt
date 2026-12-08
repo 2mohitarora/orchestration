@@ -1,4 +1,0 @@
-node_pool = "java"
-
-//Install Java
-sudo apt install -y default-jre
