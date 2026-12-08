@@ -3,18 +3,18 @@ curl --request PUT --data @register-httpforever.json localhost:8500/v1/catalog/r
 
 # In case you need to deregister curl --request PUT --data @deregister.json localhost:8500/v1/catalog/deregister
 
-nomad job run -address=http://192.168.139.212:4646 -region=east terminating.hcl
-nomad job run -address=http://192.168.139.212:4646 -region=west terminating.hcl
+nomad job run -address=http://127.0.0.1:4646 -region=us-east terminating.hcl
+nomad job run -address=http://127.0.0.1:4646 -region=us-west terminating.hcl
 
 
-nomad job run -address=http://192.168.139.212:4646 -region=east httpforever-client.hcl
-nomad job run -address=http://192.168.139.212:4646 -region=west httpforever-client.hcl
+nomad job run -address=http://127.0.0.1:4646 -region=east httpforever-client.hcl
+nomad job run -address=http://127.0.0.1:4646 -region=west httpforever-client.hcl
 
 # Redeploy httpforever-client with a env variable hardcoded
 # WEBSITE="https://fast.com"
 
-# Change it back to mesh 
-# See the result in UI 
+# Change it back to mesh
+# See the result in UI
 
 
 Advantages:
@@ -25,8 +25,8 @@ Advantages:
     - External: Cloud Resources including managed databases
     - Internal: Environment where consul agent can run but service can't be registered on mesh
     - Internal: Legacy environment where you can't even install the agent. Forget about registering the service on mesh.
-    - Hybrid applications transitioning towards the service mesh but are not there yet 
-    - More use cases here: https://developer.hashicorp.com/consul/tutorials/developer-mesh/service-mesh-terminating-gateways 
+    - Hybrid applications transitioning towards the service mesh but are not there yet
+    - More use cases here: https://developer.hashicorp.com/consul/tutorials/developer-mesh/service-mesh-terminating-gateways
 
 Approach
 - Traffic from services in the mesh would flow through their sidecar to the terminating gateway. The gateway will then forward the traffic, potentially unencrypted, to the destination service.

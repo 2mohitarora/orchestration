@@ -1,8 +1,7 @@
 job "terminating-gateway" {
-  
+
   type = "system"
-  node_pool = "gateway"  
-  
+
   group "terminating-gateway" {
     network {
       mode = "bridge"
@@ -17,7 +16,7 @@ job "terminating-gateway" {
         gateway {
           proxy {
 	          connect_timeout = "500ms"
-	        }  
+	        }
           terminating {
             service {
               name = "httpforever-svc"
@@ -27,4 +26,4 @@ job "terminating-gateway" {
       }
     }
   }
-}  
+}

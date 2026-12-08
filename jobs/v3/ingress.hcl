@@ -1,8 +1,7 @@
 job "ingress-gateway" {
-  
+
   type = "system"
-  node_pool = "gateway"  
-  
+
   group "ingress-gateway" {
     network {
       mode = "bridge"
@@ -21,7 +20,7 @@ job "ingress-gateway" {
         gateway {
           proxy {
 	          connect_timeout = "500ms"
-	        }  
+	        }
           ingress {
             listener {
               port     = 8080
@@ -44,4 +43,4 @@ job "ingress-gateway" {
       }
     }
   }
-}  
+}
